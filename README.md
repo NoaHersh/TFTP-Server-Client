@@ -31,3 +31,14 @@ From the `server` folder, execute:
 From the `client` folder, execute:
 
     mvn exec:java -Dexec.mainClass="bgu.spl.net.impl.tftp.TftpClient" -Dexec.args="<server_ip> <port>"
+
+## Usage
+### After starting both the Server and the Client, you can interact with the server through the client's terminal using the following commands:
+* `LOGRQ <Username>`: Log in to the server. This must be your first action before performing any file operations.
+* `DIRQ`: Get a list of all available files currently stored on the server.
+* `RRQ <Filename>`: Download a file from the server to your local client directory.
+* `WRQ <Filename>`: Upload a local file from your client directory to the server.
+* `DELRQ <Filename>`: Delete a specific file from the server.
+* `DISC`: Disconnect safely from the server and terminate the client program.
+
+*Note: The server will automatically broadcast a message to all connected and logged-in clients whenever any file is added or deleted.*
